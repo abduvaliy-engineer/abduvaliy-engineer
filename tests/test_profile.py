@@ -20,6 +20,8 @@ import svg  # noqa: E402
 NOW = "2026-10-04T12:00:00Z"
 CFG = json.loads((ROOT / "gen" / "profile.json").read_text(encoding="utf-8"))
 
+AS_SPELLED = ("bRide", "abduvaliy.pages.dev")  # a brand and a web address keep their own lowercase
+
 
 def intersects(p1, p2, q1, q2):
     def orient(a, b, c):
@@ -70,6 +72,8 @@ class OfflineBuild(unittest.TestCase):
         for name in ("board-dark.svg", "key-dark.svg"):
             root = ET.fromstring(self.files[name])
             for t in root.iter("{http://www.w3.org/2000/svg}text"):
+                if (t.text or "").startswith(AS_SPELLED):
+                    continue
                 first = (t.text or "").lstrip()[:1]
                 self.assertFalse(first.isalpha() and not first.isupper(), f"lowercase in {name}: {t.text!r}")
 
@@ -206,7 +210,7 @@ class Terminal(unittest.TestCase):
         for s in seen:
             first = s.lstrip()[:1]
             half_typed = any(c.startswith(s.rstrip(cards.CURSOR)) for c in commands)
-            if s in literals or half_typed or not first.isalpha():
+            if s in literals or s.startswith(AS_SPELLED) or half_typed or not first.isalpha():
                 continue
             self.assertTrue(first.isupper(), f"lowercase in the terminal: {s!r}")
 
@@ -400,7 +404,7 @@ class ProjectCards(unittest.TestCase):
             for t in ET.fromstring(self.card(p)).iter(f"{self.NS}text"):
                 s = (t.text or "").strip()
                 core = s.rstrip("…")
-                if not s or (core in p["note"] and not p["note"].startswith(core)):
+                if not s or s.startswith(AS_SPELLED) or (core in p["note"] and not p["note"].startswith(core)):
                     continue  # empty, or a wrapped continuation of a sentence
                 self.assertFalse(s[0].isalpha() and not s[0].isupper(), f"{p['id']}: lowercase {s!r}")
 

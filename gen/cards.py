@@ -433,7 +433,7 @@ def contribution(c, info, th):
     parts.append(text(20, 104, fit(" · ".join(titles), 11, w - 40), 11, th["faint"]))
     badge, pw = pill(20, 132, status, colour, th)
     parts.append(badge)
-    stamps = [p["merged_at"] for p in pulls if p.get("merged_at")] or [c["date"]]
+    stamps = [p["merged_at"] for p in pulls if p.get("merged_at")] or c.get("dates") or [c["date"]]
     meta = [span(stamps)]
     if len(pulls) > 1 and c.get("stats", True):
         meta.append(f"{len(pulls)} prs")

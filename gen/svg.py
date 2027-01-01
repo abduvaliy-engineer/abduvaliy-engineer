@@ -10,7 +10,7 @@ LANG = {
     "Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
     "Shell": "#89e051", "C": "#555555", "C#": "#178600", "QML": "#44a51c",
     "Ruby": "#701516", "Lua": "#000080", "MDX": "#fcb32c", "CSS": "#663399",
-    "HTML": "#e34c26", "Dart": "#00B4AB",
+    "HTML": "#e34c26", "Rust": "#dea584", "Dart": "#00B4AB",
 }
 
 THEMES = {
